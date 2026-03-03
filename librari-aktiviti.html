@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LIBRARI AKTIVITI - PUSAT SUMBER METHODIST BOYS SCHOOL</title>
+<style>
+body {
+   margin: 0;
+   font-family: Arial, Helvetica, sans-serif;
+}
+header {
+   display: flex;
+   align-items: center;
+   padding: 12px 24px;
+   border-bottom: 1px solid #e5e5e5;
+   background: #ffffff;
+}
+.logo {
+   display: flex;
+   align-items: center;
+   margin-right: 40px;
+}
+.logo img {
+   height: 36px;
+   margin-right: 10px;
+}
+.logo span {
+   font-size: 20px;
+   font-weight: bold;
+   color: #000;
+}
+.back-link {
+   margin-left: auto;
+   text-decoration: none;
+   color: #0096ff;
+   font-size: 15px;
+   cursor: pointer;
+}
+.back-link:hover {
+   text-decoration: underline;
+}
+main {
+   padding: 24px;
+   max-width: 1200px;
+   margin: 0 auto;
+}
+main h1 {
+   color: #333;
+   margin-top: 0;
+}
+main p {
+   line-height: 1.6;
+   color: #666;
+}
+.gallery {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+   gap: 16px;
+   margin: 24px 0;
+}
+.gallery figure {
+   margin: 0;
+   border-radius: 8px;
+   overflow: hidden;
+   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+   transition: transform 200ms, box-shadow 200ms;
+}
+.gallery figure:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.gallery img {
+   width: 100%;
+   height: 200px;
+   object-fit: cover;
+   display: block;
+}
+.gallery figcaption {
+   padding: 12px;
+   font-size: 14px;
+   font-weight: 500;
+   color: #333;
+   background: #f5f5f5;
+   text-align: center;
+}
+footer {
+   padding: 12px 24px;
+   background: #f9f9f9;
+   border-top: 1px solid #eee;
+   margin-top: 40px;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">
+<img src="c:\Users\haof9\Downloads\mbslogo.jpg" alt="PUSAT SUMBER METHODIST BOYS SCHOOL" />
+<span></span>
+</div>
+<a href="alpha v0.1.html" class="back-link">← Back to Home</a>
+</header>
+
+<main>
+   <h1>AKTIVITI PPSS - Activities of Librarians</h1>
+   <p><strong>Library Activities</strong> showcase the vibrant and engaging programs held at our resource center. Our library is a hub of learning, creativity, and student engagement.</p>
+   
+   <h2>GAMBAR</h2>
+   <div id="gallery" class="gallery"></div>
+   
+   <h2></h2>
+   <ul>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+   </ul>
+   
+   <p></p>
+</main>
+
+<footer>
+   <div class="footer-content">
+     <span>© 2026 METHODIST BOYS SCHOOL. All rights reserved.</span>
+   </div>
+</footer>
+
+<script>
+// NAS base URL - set to your Synology address
+var NAS_BASE_URL = 'http://<NAS-IP>/library_aktiviti/';
+
+// Image data with captions
+var imageFiles = [
+  { file: 'aktiviti1.jpg', caption: '' },
+  { file: 'aktiviti2.jpg', caption: '' },
+  { file: 'aktiviti3.jpg', caption: '' }
+];
+
+document.addEventListener('DOMContentLoaded', function () {
+  var gallery = document.getElementById('gallery');
+  if (!gallery) return;
+
+  imageFiles.forEach(function (it) {
+    var figure = document.createElement('figure');
+    var img = document.createElement('img');
+    var base = (typeof NAS_BASE_URL !== 'undefined') ? NAS_BASE_URL : '';
+    img.src = base + it.file;
+    img.alt = it.caption || it.file;
+    var cap = document.createElement('figcaption');
+    cap.textContent = it.caption || '';
+    figure.appendChild(img);
+    figure.appendChild(cap);
+    gallery.appendChild(figure);
+  });
+
+  if (typeof NAS_BASE_URL !== 'undefined' && NAS_BASE_URL.indexOf('<NAS-IP>') !== -1) {
+    console.warn('NAS_BASE_URL contains placeholder <NAS-IP>. Replace with your Synology IP or hostname.');
+  }
+});
+</script>
+</body>
+</html>
